@@ -293,8 +293,10 @@ a:hover { text-decoration: underline; }
 .skills .card h3 { font-size: 0.9375rem; color: var(--accent-text); margin-bottom: 8px; }
 
 /* ---------- About / footer ---------- */
-.about { padding: 112px 0 64px; border-top: 1px solid var(--separator); text-align: center; }
+.about { padding-top: 112px; padding-bottom: 64px; border-top: 1px solid var(--separator); text-align: center; }
 .about p { color: var(--label-2); max-width: 46ch; margin: 0 auto 32px; font-size: 1.1875rem; }
+.about .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.about p.mail-note { font-size: 0.9375rem; margin: 20px auto 0; }
 footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 0.8125rem; color: var(--label-2); border-top: 1px solid var(--separator); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -320,7 +322,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .hero { padding-top: 132px; }
   .scale ol { grid-template-columns: 1fr; gap: 28px; }
   .scale ol::before { display: none; }
-  .project, .more, .about { padding: 80px 0; }
+  .project, .more, .about { padding-top: 80px; padding-bottom: 80px; }
   .grid { grid-template-columns: 1fr; }
   .tile.wide { grid-column: auto; }
 }
@@ -403,6 +405,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </style>
 </head>
 <body class="no-js">
+<!-- Recon starts with the source. flag{view_source_is_recon} -->
 <div class="boot" id="boot" hidden>
   <pre id="boot-log" aria-hidden="true"></pre>
   <button type="button" class="boot-skip" id="boot-skip">Skip <kbd>Esc</kbd></button>
@@ -438,8 +441,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
     <div class="chips" id="term-tips" aria-label="Try a command">
       <button type="button" data-cmd="ls projects">ls projects</button>
-      <button type="button" data-cmd="open wirewake">open wirewake</button>
+      <button type="button" data-cmd="git log">git log</button>
       <button type="button" data-cmd="neofetch">neofetch</button>
+      <button type="button" data-cmd="contact">contact</button>
       <button type="button" data-cmd="help">help</button>
     </div>
    </div>
@@ -709,19 +713,32 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="about wrap" id="about" aria-labelledby="about-title">
     <h2 class="section-title reveal" id="about-title">About</h2>
     <p class="reveal">I'm Haris. Computers hooked me at 13, and I've been writing code since 2016. These days I build tools that make the invisible parts of a computer easy to see, and easy for everyone to use.</p>
-    <a class="btn btn--filled reveal" href="https://github.com/harrisonlake">See All Repositories</a>
+    <div class="actions reveal">
+      <a class="btn btn--filled" data-mail>Email Me</a>
+      <a class="btn btn--tinted" href="https://github.com/harrisonlake">See All Repositories</a>
+    </div>
+    <p class="mail-note reveal">For business inquiries: <a data-mail data-mail-text>haris.makrylakis [at] gmail.com</a></p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Haris Makrylakis</span>
-    <a href="https://github.com/harrisonlake">github.com/harrisonlake</a>
+    <span class="foot-links"><a data-mail data-mail-text>haris.makrylakis [at] gmail.com</a> · <a href="https://github.com/harrisonlake">github.com/harrisonlake</a></span>
   </div>
 </footer>
 
 <script>
 document.body.classList.remove('no-js');
+console.log('%cHey, you opened the console.', 'font: 600 14px system-ui; color: #3f9eff');
+console.log('Developers leave notes here. Here is one for you: flag{talk_to_the_console}');
+
+// Email, assembled here so simple scrapers don't pick it up from the HTML
+var MAIL = ['haris.makrylakis', 'gmail.com'].join('@');
+document.querySelectorAll('[data-mail]').forEach(function (a) {
+  a.href = 'mailto:' + MAIL;
+  if (a.hasAttribute('data-mail-text')) a.textContent = MAIL;
+});
 
 // Screenshot switchers: a segmented control right after each gallery figure
 document.querySelectorAll('.segmented').forEach(function (seg) {
@@ -756,17 +773,31 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
   var out = document.getElementById('term-out'), form = document.getElementById('term-form'), input = document.getElementById('term-in');
   if (!out) return;
 
+  var R = 'https://github.com/harrisonlake/';
   var projects = [
-    ['socktop', 'Rust', 'A network socket monitor that lives in your terminal.', '#socktop'],
-    ['platinum', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum'],
-    ['wirewake', 'Go, TypeScript', 'A passive, live map of every device on your network.', '#wirewake'],
-    ['thinkpad', 'Theme', 'A ThinkPad Plymouth boot and login theme for Omarchy.', '#more'],
-    ['doorlock', 'C++, ESP8266', 'A smart door lock with RFID, talking MQTT over Wi-Fi.', '#more'],
-    ['delivery', 'Python, ML', 'Models that predict food delivery times.', '#more'],
-    ['pyshell', 'Python', 'A customizable shell with hardware info built in.', '#more'],
-    ['promptshell', 'C++', 'A Windows command line with Git and WinGet built in.', '#more'],
-    ['simplelearn', 'WordPress', 'A learning platform with programming courses.', '#more']
+    ['socktop', 'Rust', 'A network socket monitor that lives in your terminal.', '#socktop', 'socktop',
+      ['Reads /proc/net directly and matches each socket to the process that owns it.', 'Filter, search, sort and inspect live, or print one snapshot with --once.', 'Keys: / search, f and p filter, s sort, i inspect, Space pause.', 'Built with ratatui and crossterm.']],
+    ['platinum', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum', 'Platinum-Monitor',
+      ['Processor, memory, disks, interfaces and every TCP and UDP socket.', 'Keyboard control, screen-reader support, 200% zoom, increased contrast and reduced motion.', 'Search sockets with port:443, state:listen or proc:firefox.', 'A TypeScript interface on a Rust core. v1.0.0 is on the releases page.']],
+    ['wirewake', 'Go, TypeScript', 'A passive, live map of every device on your network.', '#wirewake', 'Wirewake',
+      ['Listens and never probes: a live interface, a capture file or synthetic traffic.', 'A 3D observatory or a flat control room, with an alert when a new device appears.', 'Needs only cap_net_raw, not root. Try it: ./wirewake -synthetic', 'A Go capture engine serving a TypeScript web UI.']],
+    ['thinkpad', 'Theme', 'A ThinkPad Plymouth boot and login theme for Omarchy.', '#more', 'ThinkpadBootScreen',
+      ['A native ThinkPad Plymouth boot and login theme for Omarchy.', 'Clone it, pick it from Style › Unlock, done.']],
+    ['doorlock', 'C++, ESP8266', 'A smart door lock with RFID, talking MQTT over Wi-Fi.', '#more', 'SmartDoorLock',
+      ['A prototype smart lock with an RFID reader.', 'Runs on a NodeMCU ESP8266 and talks MQTT over Wi-Fi.', 'Written in C++.']],
+    ['delivery', 'Python, ML', 'Models that predict food delivery times.', '#more', 'Food-Delivery-Estimation',
+      ['Machine-learning models that predict food delivery times from distance, driver and vehicle.', 'Written in Python.']],
+    ['pyshell', 'Python', 'A customizable shell with hardware info built in.', '#more', 'pyshell',
+      ['A customizable shell with hardware info, file management and user accounts built in.', 'Written in Python.']],
+    ['promptshell', 'C++', 'A Windows command line with Git and WinGet built in.', '#more', 'promptshell',
+      ['A Windows command-line tool with Git and WinGet built in.', 'Written in C++ on the Windows APIs.']],
+    ['simplelearn', 'WordPress', 'A learning platform with programming courses.', '#more', 'simplelearn',
+      ['An online learning platform with programming courses in C, C++, Python and Java.', 'Built on WordPress.']]
   ];
+  function findProject(name) {
+    name = (name || '').toLowerCase().replace(/^(~\/)?(projects\/)?/, '').replace(/\/$/, '');
+    return projects.filter(function (x) { return x[0] === name || (name.length > 2 && x[0].indexOf(name) === 0); })[0];
+  }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var years = new Date().getFullYear() - 2016;
 
@@ -778,23 +809,25 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
 
   var cmds = {
     help: function () {
-      return [['whoami', 'who you are here'], ['ls projects', 'list what I have built'], ['open <name>', 'jump to a project'],
-        ['about', 'who I am'], ['skills', 'what I work with'], ['neofetch', 'system information'],
-        ['github', 'my GitHub profile'], ['ping <host>', 'say hello'], ['reboot', 'watch it boot again'], ['clear', 'clear the screen']]
+      return [['whoami', 'who you are here'], ['about', 'who I am'], ['ls projects', 'list what I have built'],
+        ['cat <name>', 'details on a project'], ['open <name>', 'jump to a project'], ['git log', 'my latest commits, live from GitHub'],
+        ['skills', 'what I work with'], ['contact', 'get in touch'], ['neofetch', 'system information'],
+        ['flags', 'capture the flag'], ['ping <host>', 'say hello'], ['reboot', 'watch it boot again'], ['clear', 'clear the screen']]
         .map(function (r) { return '<div class="row"><span class="g">' + esc(r[0]) + '</span><span class="dim">' + r[1] + '</span></div>'; }).join('') +
-        '<div class="dim">Tab completes, ↑ and ↓ recall history.</div>';
+        '<div class="dim">Tab completes, ↑ and ↓ recall history. Six flags are hidden around this site.</div>';
     },
     whoami: function () { return '<span class="g">guest</span>\n<span class="dim">You\'re on Haris\'s machine. Make yourself at home: try about, ls projects or help.</span>'; },
     ls: function (a) {
       if (a[0] && !/^(projects\/?|~\/projects\/?|-la|-l|-a)$/.test(a[0])) return '<span class="r">ls: cannot access \'' + esc(a[0]) + '\': No such file or directory</span>';
-      if (!a[0] || /^-/.test(a[0])) return '<span class="b">projects/</span>  <span class="dim">about.txt  skills.txt  .flag</span>';
+      if (!a[0]) return '<span class="b">projects/</span>  about.txt  skills.txt';
+      if (/^-/.test(a[0])) return /a/.test(a[0]) ? '<span class="b">./  ../  projects/</span>  about.txt  skills.txt  <span class="dim">.bash_history  .flag</span>' : '<span class="b">projects/</span>  about.txt  skills.txt';
       return projects.map(function (p) { return '<div class="row"><span class="y">' + p[0] + '/</span><span>' + esc(p[2]) + ' <span class="dim">' + esc(p[1]) + '</span></span></div>'; }).join('') +
-        '<div class="dim">Type open &lt;name&gt; to jump to one.</div>';
+        '<div class="dim">Type cat &lt;name&gt; for details, or open &lt;name&gt; to jump to one.</div>';
     },
     cd: function (a) { return a[0] && /projects/.test(a[0]) ? cmds.ls(['projects']) : ''; },
     open: function (a) {
       var name = (a[0] || '').toLowerCase().replace(/\/$/, '');
-      var p = projects.filter(function (x) { return x[0] === name || (name.length > 2 && x[0].indexOf(name) === 0); })[0];
+      var p = findProject(name);
       if (!p) return name ? '<span class="r">open: ' + esc(name) + ': no such project.</span> <span class="dim">Try ls projects.</span>' : '<span class="dim">usage: open &lt;name&gt;, for example open wirewake</span>';
       setTimeout(function () { var t = document.querySelector(p[3]); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 350);
       return 'Opening <span class="y">' + p[0] + '</span>…';
@@ -816,6 +849,39 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
       }).join('') + '</div></div>';
     },
     github: function () { return 'github.com/harrisonlake → <a href="https://github.com/harrisonlake">open profile</a>'; },
+    contact: function () {
+      return '<div class="row"><span class="t">email</span><span><a href="mailto:' + MAIL + '">' + MAIL + '</a> <span class="dim">for business inquiries</span></span></div>' +
+        '<div class="row"><span class="t">github</span><span><a href="https://github.com/harrisonlake">github.com/harrisonlake</a></span></div>';
+    },
+    git: function (a) {
+      if (a[0] === 'log') return gitLog();
+      if (a[0] === 'status') return 'On branch main\nnothing to commit, working tree clean';
+      return '<span class="dim">Only git log works here. It shows my latest public commits.</span>';
+    },
+    flags: function () {
+      var n = Object.keys(got).length;
+      return '<div>Flags captured: <span class="g">' + n + '/6</span></div>' + flagHints.map(function (h, i) {
+        return '<div class="row"><span class="' + (got[i] ? 'g' : 'dim') + '">' + (got[i] ? '✓ ' + esc(got[i]) : '· flag ' + (i + 1)) + '</span><span class="dim">' + (got[i] ? '' : h) + '</span></div>';
+      }).join('') + '<div class="dim">Found one? Type submit flag{…}</div>';
+    },
+    submit: function (a) {
+      var v = (a[0] || '').trim().toLowerCase();
+      if (!v) return '<span class="dim">usage: submit flag{…}</span>';
+      return sha256(v).then(function (hex) {
+        var i = flagHashes.indexOf(hex);
+        if (i < 0) return '<span class="r">That isn\'t one of the flags.</span> <span class="dim">Keep looking.</span>';
+        if (got[i]) return '<span class="dim">You already have that one.</span>';
+        got[i] = v; try { localStorage.setItem('hm.flags', JSON.stringify(got)); } catch (e) {}
+        var n = Object.keys(got).length;
+        return n === 6 ? '<span class="g">Captured. All six flags found. Nicely done.</span>\n<span class="dim">If you enjoyed that, say hi: type contact.</span>'
+          : '<span class="g">Captured.</span> <span class="dim">' + (6 - n) + ' to go. Type flags to see what\'s left.</span>';
+      });
+    },
+    base64: function (a) {
+      var dec = a[0] === '-d' || a[0] === '--decode', v = dec ? a[1] : a[0];
+      if (!v) return '<span class="dim">usage: base64 [-d] &lt;text&gt;</span>';
+      try { return esc(dec ? atob(v) : btoa(v)); } catch (e) { return '<span class="r">base64: invalid input</span>'; }
+    },
     ping: function (a) {
       var h = a[0] || 'haris';
       if (/^(haris|harrisonlake|localhost|127\.0\.0\.1)$/i.test(h)) return 'PING ' + esc(h) + ': 56 data bytes\n64 bytes from ' + esc(h) + ': icmp_seq=1 ttl=64 time=0.4 ms\n<span class="g">Reply: hi, thanks for stopping by.</span>';
@@ -823,6 +889,11 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     },
     cat: function (a) {
       var f = (a[0] || '').replace(/^~\//, '');
+      if (!f) return '<span class="dim">usage: cat &lt;name&gt;, for example cat socktop</span>';
+      if (f === '.bash_history') return '<span class="dim">  1  ls -a\n  2  cat .flag\n  3  base64 -d ZmxhZ3tkZWNvZGVfZXZlcnl0aGluZ30=\n  4  history -c</span>';
+      var p = findProject(f);
+      if (p) return '<span class="y">' + p[0] + '/</span> <span class="dim">' + esc(p[1]) + '</span>\n' + p[5].map(function (l) { return '  ' + esc(l); }).join('\n') +
+        '\n  <a href="' + R + p[4] + '">github.com/harrisonlake/' + p[4] + '</a>';
       if (f === 'about.txt') return cmds.about();
       if (f === 'skills.txt') return cmds.skills();
       if (f === '.flag') return '<span class="g">flag{you_read_the_hidden_file}</span>\n<span class="dim">Hidden files are hidden, not secret.</span>';
@@ -838,7 +909,57 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     clear: function () { out.textContent = ''; return null; },
     reboot: function () { setTimeout(function () { boot(true); }, 200); return '<span class="dim">Rebooting…</span>'; }
   };
+  cmds.mail = cmds.email = cmds.contact;
   cmds.vim = cmds.nano = cmds.emacs = function () { return '<span class="dim">Editors are for people with free time. Try open &lt;name&gt;.</span>'; };
+
+  // ---- Flags ----
+  var flagHashes = [
+    '7a80f308e7d3c86589ac38394f24154bf36149b8ad833f728c9e0ddeed29693e',
+    '9f77499300d3bc43cd1a89c86e05b2ec9312ba86bdcae77dd27f565aa4820707',
+    'be71559a664075d2354b4ba60e114d8e0af51d6a386d1787b4dac58c1aaccbb4',
+    '5df0f51816f0012fd6e2fbccd95e8f34e5484196c4200ef2d0af62d7c5352257',
+    '2e2b4ccd572092ad8a75fd977fe0085e166b3d5723de566456f08cabb79f2a75',
+    '38574d2ed4285153fa246c435b90a43c548d409d4ae1a2c85a575d1460008f10'
+  ];
+  var flagHints = ['Read what the browser doesn\'t render.', 'Developers leave notes in the console.', 'Crawlers get their own instructions.',
+    'Go somewhere that doesn\'t exist.', 'Hidden files are only hidden from plain ls.', 'History repeats itself. Decode it.'];
+  var got = {}; try { got = JSON.parse(localStorage.getItem('hm.flags') || '{}'); } catch (e) {}
+  function sha256(v) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  // ---- Live GitHub data (public API, cached for 10 minutes) ----
+  var API = 'https://api.github.com/';
+  function gh(path) {
+    var key = 'hm.gh.' + path;
+    try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 6e5) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(API + path, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) { try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} return d; });
+  }
+  function repos() { return gh('users/harrisonlake/repos?sort=pushed&per_page=10').then(function (l) { return l.filter(function (r) { return !r.fork; }); }); }
+  function ago(iso) {
+    var s = (Date.now() - new Date(iso)) / 1000, u = [[31536000, 'year'], [2592000, 'month'], [86400, 'day'], [3600, 'hour'], [60, 'minute']];
+    for (var i = 0; i < u.length; i++) { var n = Math.floor(s / u[i][0]); if (n >= 1) return n + ' ' + u[i][1] + (n > 1 ? 's' : '') + ' ago'; }
+    return 'just now';
+  }
+  function gitLog() {
+    return repos().then(function (list) {
+      return Promise.all(list.slice(0, 3).map(function (r) {
+        return gh('repos/' + r.full_name + '/commits?per_page=4').then(function (cs) { return cs.map(function (c) { return { repo: r.name, c: c }; }); }, function () { return []; });
+      }));
+    }).then(function (groups) {
+      var all = [].concat.apply([], groups).sort(function (x, y) { return new Date(y.c.commit.author.date) - new Date(x.c.commit.author.date); }).slice(0, 8);
+      if (!all.length) return '<span class="dim">No public commits yet.</span>';
+      return all.map(function (x) {
+        var msg = x.c.commit.message.split('\n')[0]; if (msg.length > 64) msg = msg.slice(0, 63) + '…';
+        return '<div><a class="y" href="' + esc(x.c.html_url) + '">' + x.c.sha.slice(0, 7) + '</a> <span class="t">' + esc(x.repo) + '</span> ' + esc(msg) + ' <span class="dim">(' + ago(x.c.commit.author.date) + ')</span></div>';
+      }).join('') + '<div class="dim">Live from github.com/harrisonlake</div>';
+    });
+  }
 
   var hist = [], hi = 0;
   function run(line) {
@@ -847,7 +968,11 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     var parts = line.split(/\s+/), name = parts.shift().toLowerCase();
     var fn = cmds[name];
     var res = fn ? fn(parts) : '<span class="r">' + esc(name) + ': command not found.</span> <span class="dim">Type help.</span>';
-    if (res) print(res);
+    if (res && res.then) {
+      var slot = print('<span class="dim">…</span>');
+      res.then(function (html) { slot.innerHTML = html; out.scrollTop = out.scrollHeight; },
+               function () { slot.innerHTML = '<span class="r">Couldn\'t reach GitHub right now.</span> <span class="dim">Try again in a minute.</span>'; });
+    } else if (res) print(res);
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); input.value = ''; });
   input.addEventListener('keydown', function (e) {
@@ -855,7 +980,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     else if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
     else if (e.key === 'Tab' && input.value) {
       var v = input.value, parts = v.split(' '), pool, last = parts[parts.length - 1];
-      pool = parts.length === 1 ? Object.keys(cmds) : projects.map(function (p) { return p[0]; }).concat(['projects', 'about.txt', 'skills.txt', '.flag']);
+      pool = parts.length === 1 ? Object.keys(cmds) : projects.map(function (p) { return p[0]; }).concat(['projects', 'about.txt', 'skills.txt', '.flag', '.bash_history', 'log']);
       var m = pool.filter(function (c) { return c.indexOf(last.toLowerCase()) === 0; });
       if (m.length === 1) { e.preventDefault(); parts[parts.length - 1] = m[0]; input.value = parts.join(' ') + (parts.length === 1 ? ' ' : ''); }
       else if (m.length > 1) { e.preventDefault(); print('<span class="dim">' + m.join('  ') + '</span>'); }
@@ -880,7 +1005,11 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
   // Greeting
   function greet() {
     out.textContent = '';
-    print('<span class="dim">Last login: ' + esc(new Date().toDateString()) + ' on ttys001</span>');
+    var login = print('<span class="dim">Last login: checking GitHub…</span>');
+    repos().then(function (l) {
+      if (!l.length) { login.remove(); return; }
+      login.innerHTML = '<span class="dim">Last login: ' + esc(new Date(l[0].pushed_at).toDateString()) + ', pushing to ' + esc(l[0].name) + '</span>';
+    }, function () { login.remove(); });
     echo('about'); print(cmds.about());
     print('<span class="dim">Type help to see what you can do here, or pick a command below.</span>');
   }

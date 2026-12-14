@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Rules are rules. flag{robots_follow_rules}
