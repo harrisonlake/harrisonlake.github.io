@@ -700,7 +700,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h2 class="section-title reveal" id="skills-title">What I work with</h2>
       <p class="section-sub reveal">Beyond the projects above, these are the areas I've built in.</p>
       <div class="grid">
-        <div class="card reveal"><h3>Systems &amp; networking</h3><p>Rust, Go, C and C++. Linux internals, packet capture, and parallel code with CUDA and OpenMP.</p></div>
+        <div class="card reveal"><h3>Systems &amp; networking</h3><p>Rust, Go, C and C++. Linux internals, packet capture, and parallel code with CUDA, OpenMP and AVX.</p></div>
         <div class="card reveal"><h3>Web &amp; mobile</h3><p>TypeScript, React, React Native, Three.js and WebSockets. Desktop apps with Tauri and PyQt.</p></div>
         <div class="card reveal"><h3>Embedded</h3><p>ESP8266 and NodeMCU, RFID readers, and MQTT over Wi-Fi.</p></div>
         <div class="card reveal"><h3>VR &amp; games</h3><p>Unity and Unreal Engine, including VR experiences built for accessibility.</p></div>
@@ -816,7 +816,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
         .map(function (r) { return '<div class="row"><span class="g">' + esc(r[0]) + '</span><span class="dim">' + r[1] + '</span></div>'; }).join('') +
         '<div class="dim">Tab completes, ↑ and ↓ recall history. Six flags are hidden around this site.</div>';
     },
-    whoami: function () { return '<span class="g">guest</span>\n<span class="dim">You\'re on Haris\'s machine. Make yourself at home: try about, ls projects or help.</span>'; },
+    whoami: function () { return '<span class="g">guest</span>\n<span class="dim">You\'re on <span class="b">Haris</span>\'s machine. Make yourself at home: try about, ls projects or help.</span>'; },
     ls: function (a) {
       if (a[0] && !/^(projects\/?|~\/projects\/?|-la|-l|-a)$/.test(a[0])) return '<span class="r">ls: cannot access \'' + esc(a[0]) + '\': No such file or directory</span>';
       if (!a[0]) return '<span class="b">projects/</span>  about.txt  skills.txt';
@@ -832,9 +832,9 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
       setTimeout(function () { var t = document.querySelector(p[3]); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 350);
       return 'Opening <span class="y">' + p[0] + '</span>…';
     },
-    about: function () { return "I'm Haris. Computers hooked me at 13, and I've been writing code since 2016. These days I build tools that make the invisible parts of a computer easy to see, and easy for everyone to use."; },
+    about: function () { return "I'm <span class=\"b\">Haris</span>. Computers hooked me at 13, and I've been writing code since 2016. These days I build tools that make the invisible parts of a computer easy to see, and easy for everyone to use."; },
     skills: function () {
-      return [['systems', 'Rust, Go, C, C++, Linux internals, packet capture, CUDA, OpenMP'], ['web/mobile', 'TypeScript, React, React Native, Three.js, Tauri, PyQt'],
+      return [['systems', 'Rust, Go, C, C++, Linux internals, packet capture, CUDA, OpenMP, AVX'], ['web/mobile', 'TypeScript, React, React Native, Three.js, Tauri, PyQt'],
         ['embedded', 'ESP8266, NodeMCU, RFID, MQTT'], ['vr/games', 'Unity, Unreal Engine'], ['ai/data', 'Ollama, Python, Pandas, Streamlit'],
         ['infra/sec', 'Active Directory, Windows Server, Docker, QEMU, Vagrant']]
         .map(function (r) { return '<div class="row"><span class="t">' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
@@ -1031,7 +1031,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     ['Loading languages…', 120],
     ['  Rust Go C C++ C# Java Python TypeScript <span class="ok">OK</span>', 140],
     ['Loading modules…', 140],
-    ['  systems ...... Linux, CUDA, OpenMP ............ <span class="ok">OK</span>', 90],
+    ['  systems ...... Linux, CUDA, OpenMP, AVX ....... <span class="ok">OK</span>', 90],
     ['  web/mobile ... React, React Native, Tauri ..... <span class="ok">OK</span>', 90],
     ['  embedded ..... ESP8266, NodeMCU, MQTT ......... <span class="ok">OK</span>', 90],
     ['  security ..... Active Directory, Docker ....... <span class="ok">OK</span>', 90],
