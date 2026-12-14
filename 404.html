@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found — Haris Makrylakis</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --label: #1d1d1f;
+  --label-2: rgba(60, 60, 67, 0.78);
+  --separator: rgba(60, 60, 67, 0.18);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --label: #f5f5f7;
+    --label-2: rgba(235, 235, 245, 0.64);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: flex; flex-direction: column;
+  font: 1.0625rem/1.47 var(--font); color: var(--label); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-text); text-decoration: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+header { padding: 20px max(20px, env(safe-area-inset-left)); }
+header a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--label); font-weight: 600; }
+header img { width: 28px; height: 28px; }
+main { flex: 1; display: grid; place-items: center; padding: 24px 20px 64px; text-align: center; }
+.rings { width: 132px; height: 132px; margin: 0 auto 36px; }
+.rings circle { fill: none; stroke: var(--accent); }
+.rings .outer { stroke-opacity: .35; stroke-dasharray: 6 8; animation: spin 24s linear infinite; transform-origin: 50% 50%; }
+.rings .mid { stroke-opacity: .6; }
+.rings .core { fill: none; stroke: var(--separator); stroke-dasharray: 3 4; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rings .outer { animation: none; } }
+.code { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--label-2); margin: 0 0 12px; }
+h1 {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; margin: 0 0 16px;
+}
+p.lede { font-size: 1.1875rem; color: var(--label-2); max-width: 34ch; margin: 0 auto 32px; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  font: 500 1.0625rem/1 var(--font); transition: transform .35s var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn--filled { background: var(--accent-fill); color: #fff; }
+.btn--tinted { background: var(--fill-2); color: var(--accent-text); }
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/favicon.svg" alt="">Haris Makrylakis</a></header>
+<main>
+  <div>
+    <svg class="rings" viewBox="0 0 132 132" aria-hidden="true">
+      <circle class="outer" cx="66" cy="66" r="60" stroke-width="3"/>
+      <circle class="mid" cx="66" cy="66" r="38" stroke-width="3.5"/>
+      <circle class="core" cx="66" cy="66" r="14" stroke-width="2.5"/>
+    </svg>
+    <p class="code">404</p>
+    <h1>No route to host.</h1>
+    <p class="lede">This page doesn't exist or has moved. Everything else is still up.</p>
+    <div class="actions">
+      <a class="btn btn--filled" href="/">Go to Home Page</a>
+      <a class="btn btn--tinted" href="/#socktop">See the Projects</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
