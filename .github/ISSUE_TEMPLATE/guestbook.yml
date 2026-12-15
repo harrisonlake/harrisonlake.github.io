@@ -1,0 +1,13 @@
+name: Sign the guestbook
+description: Leave a short note. It shows up in the terminal on harrisonlake.github.io.
+title: "Guestbook"
+labels: ["guestbook"]
+body:
+  - type: textarea
+    id: note
+    attributes:
+      label: Your note
+      description: Keep it short and kind. Notes are public, and the first 140 characters appear in the site's terminal.
+      placeholder: Nice boot screen!
+    validations:
+      required: true
