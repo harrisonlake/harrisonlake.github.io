@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Haris Makrylakis — Portfolio</title>
 <meta name="claude:search" content="A personal developer portfolio that boots like an old PC into a working terminal you can type commands into. Clean Apple-like style, showing three system and network monitoring tools with screenshots, language breakdowns and links to their repositories, plus a grid of smaller projects. Light and dark appearance, floating translucent toolbar, large display type.">
-<meta name="description" content="Haris Makrylakis builds system and network tools, web and mobile apps, and embedded devices: socktop, Platinum Monitor, Wirewake and more.">
+<meta name="description" content="Haris Makrylakis builds system and network tools, web and mobile apps, and embedded devices: SocketTop, Platinum Monitor, Wirewake and more.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harrisonlake.github.io/">
 <meta property="og:title" content="Haris Makrylakis — Portfolio">
-<meta property="og:description" content="System and network tools, web and mobile apps, and embedded devices: socktop, Platinum Monitor, Wirewake and more.">
+<meta property="og:description" content="System and network tools, web and mobile apps, and embedded devices: SocketTop, Platinum Monitor, Wirewake and more.">
 <meta property="og:image" content="https://harrisonlake.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -415,7 +415,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="toolbar" aria-label="Site">
   <a class="brand" href="#top">Haris Makrylakis</a>
   <nav aria-label="Sections">
-    <a href="#socktop" class="opt">Projects</a>
+    <a href="#sockettop" class="opt">Projects</a>
     <a href="#more" class="opt">More Work</a>
     <a href="#skills" class="opt">Skills</a>
     <a href="#about">About</a>
@@ -451,10 +451,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section class="scale wrap" aria-label="Three tools, three scales">
     <ol>
-      <li><a href="#socktop">
+      <li><a href="#sockettop">
         <div class="ring" aria-hidden="true"><span></span></div>
         <span class="level">One socket</span>
-        <span class="name">socktop</span>
+        <span class="name">SocketTop</span>
         <span class="desc">Every connection, in your terminal</span>
       </a></li>
       <li><a href="#platinum">
@@ -472,47 +472,53 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </ol>
   </section>
 
-  <!-- socktop -->
-  <section class="project" id="socktop" aria-labelledby="socktop-title">
+  <!-- SocketTop -->
+  <section class="project" id="sockettop" aria-labelledby="sockettop-title">
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="eyebrow"><span class="path">~/projects/socktop</span>One socket · Rust</p>
-          <h2 id="socktop-title">socktop</h2>
+          <p class="eyebrow"><span class="path">~/projects/sockettop</span>One socket · Rust</p>
+          <h2 id="sockettop-title">SocketTop</h2>
           <p class="tagline">A network socket monitor that lives in your terminal.</p>
         </div>
         <div>
-          <p class="body">socktop reads <code>/proc/net</code> directly and matches each socket to the process that owns it. Filter, search, sort and inspect live, or print one snapshot with <code>--once</code> and pipe it anywhere.</p>
+          <p class="body">SocketTop reads <code>/proc/net</code> and the kernel's socket diagnostics, and matches every TCP, UDP, raw and Unix socket to the program that owns it. Watch live traffic, group by program, search and inspect, or print one snapshot with <code>--once</code> or <code>--json</code>.</p>
           <div class="links">
-            <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/socktop">View Repository</a>
-            <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/socktop/releases/latest">Download v0.3.0</a>
+            <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/sockettop">View Repository</a>
+            <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/sockettop/releases/latest">Download v1.0.0</a>
           </div>
         </div>
       </div>
 
       <figure class="frame reveal" style="--ar: 1600 / 969; margin: 0;">
         <div class="stage">
-          <img src="assets/shots/socktop.webp?v=0.3.1" width="1600" height="969" loading="lazy"
-               alt="socktop in a terminal: a table of TCP and UDP sockets with state, local and remote address, PID and process, and a details pane for the selected socket">
+          <img src="assets/shots/sockettop.webp?v=1.0.0" width="1600" height="969" loading="lazy"
+               alt="SocketTop in a terminal: sockets sorted by live traffic, and a details pane showing a download's speed, totals and a one-minute traffic graph">
         </div>
-        <figcaption>Live socket table with the inspector pane open.</figcaption>
+        <figcaption>Live socket table with the details pane and a minute of traffic history.</figcaption>
       </figure>
 
       <div class="details reveal">
         <div class="card">
           <h3>Straight from the kernel</h3>
-          <p>Parses <code>tcp</code>, <code>tcp6</code>, <code>udp</code> and <code>udp6</code>, decodes the hex endpoints and unwraps IPv4-mapped IPv6 addresses.</p>
+          <p>Reads TCP, UDP, raw and Unix sockets from <code>/proc/net</code>, and byte counts, round-trip times and Unix peers from the kernel's netlink socket diagnostics.</p>
         </div>
         <div class="card">
           <h3>Built for the keyboard</h3>
-          <p>Search with <code>/</code>, filter with <code>f</code> and <code>p</code>, sort with <code>s</code>, inspect with <code>i</code>, pause with Space.</p>
+          <p>Search with <code>/</code>, filter with <code>f</code> and <code>p</code>, sort with <code>s</code>, group by program with <code>P</code>, inspect with <code>i</code>, copy with <code>y</code>.</p>
         </div>
         <div class="card">
           <h3>Stack</h3>
-          <p>ratatui and crossterm, with UI snapshot tests that run without a terminal.</p>
+          <p>ratatui and crossterm, netlink through libc, and tests that drive the real binary. Static builds for x86-64 and ARM64, and on crates.io.</p>
           <div class="stack">
-            <div class="bar" aria-hidden="true"><span style="width:100%;background:var(--lang-rust)"></span></div>
-            <ul><li><i class="dot" style="background:var(--lang-rust)"></i><b>Rust</b> 100%</li></ul>
+            <div class="bar" aria-hidden="true">
+              <span style="width:99.4%;background:var(--lang-rust)"></span>
+              <span style="width:0.6%;background:var(--lang-other)"></span>
+            </div>
+            <ul>
+              <li><i class="dot" style="background:var(--lang-rust)"></i><b>Rust</b> 99.4%</li>
+              <li><i class="dot" style="background:var(--lang-other)"></i><b>Other</b> 0.6%</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -524,7 +530,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="eyebrow"><span class="path">~/projects/platinum</span>One machine · Linux, macOS, Windows</p>
+          <p class="eyebrow"><span class="path">~/projects/platmon</span>One machine · Linux, macOS, Windows</p>
           <h2 id="platinum-title">Platinum Monitor</h2>
           <p class="tagline">A modern system monitor in a classic Mac OS 9 suit.</p>
         </div>
@@ -776,9 +782,9 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
 
   var R = 'https://github.com/harrisonlake/';
   var projects = [
-    ['socktop', 'Rust', 'A network socket monitor that lives in your terminal.', '#socktop', 'socktop',
-      ['Reads /proc/net directly and matches each socket to the process that owns it.', 'Filter, search, sort and inspect live, or print one snapshot with --once or --json.', 'Keys: / search, f and p filter, s sort, P group by process, i inspect, Space pause.', 'Built with ratatui and crossterm. v0.3.0 is on the releases page.']],
-    ['platinum', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum', 'Platinum-Monitor',
+    ['sockettop', 'Rust', 'SocketTop: a network socket monitor that lives in your terminal.', '#sockettop', 'sockettop',
+      ['Reads /proc/net and the kernel\'s socket diagnostics, and matches each socket to the program that owns it.', 'Live traffic per connection, group by program, or print one snapshot with --once or --json.', 'Keys: / search, f and p filter, s sort, P group, i inspect, t traffic, ? help.', 'Built with ratatui and crossterm. v1.0.0 is on the releases page and on crates.io.']],
+    ['platmon', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum', 'Platinum-Monitor',
       ['Processor, memory, disks, interfaces and every TCP and UDP socket.', 'Keyboard control, screen-reader support, 200% zoom, increased contrast and reduced motion.', 'Search sockets with port:443, state:listen or proc:firefox.', 'A TypeScript interface on a Rust core. v1.0.0 is on the releases page.']],
     ['wirewake', 'Go, TypeScript', 'A passive, live map of every device on your network.', '#wirewake', 'Wirewake',
       ['Listens and never probes: a live interface, a capture file or synthetic traffic.', 'A 3D observatory or a flat control room, with an alert when a new device appears.', 'Needs only cap_net_raw, not root. Try it: ./wirewake -synthetic', 'A Go capture engine serving a TypeScript web UI.']],
@@ -890,7 +896,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     },
     cat: function (a) {
       var f = (a[0] || '').replace(/^~\//, '');
-      if (!f) return '<span class="dim">usage: cat &lt;name&gt;, for example cat socktop</span>';
+      if (!f) return '<span class="dim">usage: cat &lt;name&gt;, for example cat sockettop</span>';
       if (f === '.bash_history') return '<span class="dim">  1  ls -a\n  2  cat .flag\n  3  base64 -d ZmxhZ3tkZWNvZGVfZXZlcnl0aGluZ30=\n  4  history -c</span>';
       var p = findProject(f);
       if (p) return '<span class="y">' + p[0] + '/</span> <span class="dim">' + esc(p[1]) + '</span>\n' + p[5].map(function (l) { return '  ' + esc(l); }).join('\n') +
@@ -1025,7 +1031,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     ['Memory test: ', 140, 'mem'],
     ['', 80],
     ['Detecting drives…', 160],
-    ['  socktop ............ <span class="ok">OK</span>  <span class="d">Rust</span>', 100],
+    ['  SocketTop .......... <span class="ok">OK</span>  <span class="d">Rust</span>', 100],
     ['  Platinum Monitor ... <span class="ok">OK</span>  <span class="d">TypeScript, Rust</span>', 100],
     ['  Wirewake ........... <span class="ok">OK</span>  <span class="d">Go, TypeScript</span>', 100],
     ['', 60],
