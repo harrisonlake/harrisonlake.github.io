@@ -362,6 +362,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   font: 16px/1.4 var(--font-mono); caret-color: var(--t-green); padding: 0;
 }
 .term:focus-within { box-shadow: var(--shadow-frame), 0 0 0 3px var(--accent); }
+/* Terminal themes, chosen with the theme command. Text contrast stays at 4.5:1 or more. */
+.term[data-theme="green"] {
+  --t-bg: #020a04; --t-fg: #4dff88; --t-dim: rgba(77,255,136,.6); --t-line: rgba(77,255,136,.16);
+  --t-green: #9dffbf; --t-blue: #9dffbf; --t-yellow: #4dff88; --t-teal: #2bd968; --t-red: #9dffbf;
+}
+.term[data-theme="amber"] {
+  --t-bg: #0d0900; --t-fg: #ffb340; --t-dim: rgba(255,179,64,.66); --t-line: rgba(255,179,64,.18);
+  --t-green: #ffd28a; --t-blue: #ffd28a; --t-yellow: #ffb340; --t-teal: #e8951a; --t-red: #ffd28a;
+}
+.term[data-theme="green"] .term-out, .term[data-theme="amber"] .term-out,
+.term[data-theme="green"] .term-line, .term[data-theme="amber"] .term-line { text-shadow: 0 0 6px color-mix(in srgb, var(--t-fg) 35%, transparent); }
+@media (prefers-contrast: more) { .term .term-out, .term .term-line { text-shadow: none !important; } }
+.term-bar kbd.key { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--t-line); border-radius: 4px; padding: 0 4px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px auto 0; max-width: 880px; }
 .chips button {
   min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer;
@@ -432,7 +445,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
    </div>
    <div class="hero-term">
     <div class="term" id="term">
-      <div class="term-bar"><span>guest@lake: ~</span><span class="term-hint">Type <kbd>help</kbd> or pick a command below</span></div>
+      <div class="term-bar"><span>guest@lake: ~</span><span class="term-hint">Press <kbd class="key">/</kbd> to type, or pick a command below</span></div>
       <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
       <form class="term-line" id="term-form" autocomplete="off">
         <span class="prompt" aria-hidden="true"><span class="u">guest</span>@<span class="h">lake</span>:<span class="p">~</span>$</span>
@@ -819,7 +832,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
       return [['whoami', 'who you are here'], ['about', 'who I am'], ['ls projects', 'list what I have built'],
         ['cat <name>', 'details on a project'], ['open <name>', 'jump to a project'], ['git log', 'my latest commits, live from GitHub'],
         ['skills', 'what I work with'], ['cat thesis', 'my cybersecurity thesis'], ['contact', 'get in touch'], ['neofetch', 'system information'],
-        ['flags', 'capture the flag'], ['ping <host>', 'say hello'], ['reboot', 'watch it boot again'], ['clear', 'clear the screen']]
+        ['flags', 'capture the flag'], ['theme <name>', 'green, amber or default'], ['ping <host>', 'say hello'], ['reboot', 'watch it boot again'], ['clear', 'clear the screen']]
         .map(function (r) { return '<div class="row"><span class="g">' + esc(r[0]) + '</span><span class="dim">' + r[1] + '</span></div>'; }).join('') +
         '<div class="dim">Tab completes, ↑ and ↓ recall history. Six flags are hidden around this site.</div>';
     },
@@ -853,6 +866,14 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
         ['Tools', 'BloodHound, Impacket, Certipy, CrackMapExec, Responder, Rubeus, Hashcat'],
         ['Takeaway', 'Small misconfigurations chain into a full domain compromise.']];
       return rows.map(function (r) { return '<div class="row"><span class="t">' + r[0] + '</span><span>' + esc(r[1]) + '</span></div>'; }).join('');
+    },
+    theme: function (a) {
+      var names = ['default', 'green', 'amber'], t = (a[0] || '').toLowerCase();
+      var cur = term.dataset.theme || 'default';
+      if (!t) return 'Themes: ' + names.map(function (n) { return n === cur ? '<span class="g">' + n + ' (current)</span>' : n; }).join('  ') + '\n<span class="dim">usage: theme green</span>';
+      if (names.indexOf(t) < 0) return '<span class="r">theme: ' + esc(t) + ': no such theme.</span> <span class="dim">Try default, green or amber.</span>';
+      setTheme(t);
+      return t === 'default' ? 'Back to the default theme.' : 'Switched to ' + t + '. <span class="dim">Type theme default to go back.</span>';
     },
     skills: function () {
       return [['systems', 'Rust, Go, C, C++, Linux internals, packet capture, CUDA, OpenMP, AVX'], ['web/mobile', 'TypeScript, React, React Native, Three.js, Tauri, PyQt'],
@@ -1006,12 +1027,33 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     else if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
     else if (e.key === 'Tab' && input.value) {
       var v = input.value, parts = v.split(' '), pool, last = parts[parts.length - 1];
-      pool = parts.length === 1 ? Object.keys(cmds) : projects.map(function (p) { return p[0]; }).concat(['projects', 'about.txt', 'skills.txt', 'thesis.txt', '.flag', '.bash_history', 'log']);
+      pool = parts.length === 1 ? Object.keys(cmds) : projects.map(function (p) { return p[0]; }).concat(['projects', 'about.txt', 'skills.txt', 'thesis.txt', '.flag', '.bash_history', 'log', 'default', 'green', 'amber']);
       var m = pool.filter(function (c) { return c.indexOf(last.toLowerCase()) === 0; });
       if (m.length === 1) { e.preventDefault(); parts[parts.length - 1] = m[0]; input.value = parts.join(' ') + (parts.length === 1 ? ' ' : ''); }
       else if (m.length > 1) { e.preventDefault(); print('<span class="dim">' + m.join('  ') + '</span>'); }
     }
   });
+  // Theme, remembered between visits
+  var term = document.getElementById('term');
+  function setTheme(t) {
+    if (t === 'default') delete term.dataset.theme; else term.dataset.theme = t;
+    try { localStorage.setItem('hm.theme', t); } catch (e) {}
+  }
+  try { var saved = localStorage.getItem('hm.theme'); if (saved && saved !== 'default') term.dataset.theme = saved; } catch (e) {}
+
+  // Press / anywhere to jump into the terminal, Esc to leave it
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var el = document.activeElement;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (!document.getElementById('boot').hidden) return;
+    e.preventDefault();
+    var r = term.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) term.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+  });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') input.blur(); });
+
   out.addEventListener('click', function () { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
 
   // Clicking a chip types the command out, then runs it
