@@ -3,21 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Haris Makrylakis — Portfolio</title>
-<meta name="claude:search" content="A personal developer portfolio that boots like an old PC into a working terminal you can type commands into. Clean Apple-like style, showing three system and network monitoring tools with screenshots, language breakdowns and links to their repositories, plus a grid of smaller projects. Light and dark appearance, floating translucent toolbar, large display type.">
-<meta name="description" content="Haris Makrylakis builds system and network tools, web and mobile apps, and embedded devices: SocketTop, Platinum Monitor, Wirewake and more.">
+<title>Haris Makrylakis — Full-stack &amp; Systems Developer</title>
+<meta name="claude:search" content="A personal developer portfolio that boots like an old PC into a working terminal you can type commands into. Clean Apple-like style, leading with Trackr, a full-stack movies, shows and books tracker with a screenshot slideshow, then three system and network monitoring tools with screenshots, language breakdowns and links to their repositories, plus a grid of smaller projects. Light and dark appearance, floating translucent toolbar, large display type.">
+<meta name="description" content="Haris Makrylakis, full-stack and systems developer: C# and ASP.NET Core, Rust, Go and TypeScript. Trackr, SocketTop, Platinum Monitor, Wirewake and more.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://harrisonlake.github.io/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Haris Makrylakis", "jobTitle": "Full-stack & systems developer",
+ "url": "https://harrisonlake.github.io/", "sameAs": ["https://github.com/harrisonlake", "https://www.linkedin.com/in/harismak/"],
+ "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ionian University"},
+ "knowsAbout": ["C#", "ASP.NET Core", "Rust", "Go", "TypeScript", "Linux", "Networking"]}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harrisonlake.github.io/">
-<meta property="og:title" content="Haris Makrylakis — Portfolio">
-<meta property="og:description" content="System and network tools, web and mobile apps, and embedded devices: SocketTop, Platinum Monitor, Wirewake and more.">
+<meta property="og:title" content="Haris Makrylakis — Full-stack &amp; Systems Developer">
+<meta property="og:description" content="Full-stack and systems developer: C# and ASP.NET Core, Rust, Go and TypeScript. Trackr, SocketTop, Platinum Monitor, Wirewake and more.">
 <meta property="og:image" content="https://harrisonlake.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haris Makrylakis: See what your computer is really doing. A terminal listing his projects and replying to a ping.">
+<meta property="og:image:alt" content="Haris Makrylakis, full-stack and systems developer: See what your computer is really doing. A terminal listing his projects, with Trackr first.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* ---------- Tokens (from the Apple design skill's apple-style.css; values are the skill's, not Apple's published ones) ---------- */
@@ -60,6 +67,8 @@
   --lang-js: #f1e05a;
   --lang-py: #3572a5;
   --lang-cpp: #f34b7d;
+  --lang-cs: #7355dd;
+  --lang-html: #e34c26;
     --lang-other: #8e8e93;
 }
 @media (prefers-color-scheme: dark) {
@@ -185,6 +194,8 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Signature: the zoom scale ---------- */
 .scale { padding: 24px 0 96px; }
+.project + .scale { padding-top: 96px; border-top: 1px solid var(--separator); }
+.scale-title { text-align: center; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 48px; }
 .scale ol {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
@@ -223,6 +234,8 @@ a:hover { text-decoration: underline; }
 }
 .project .tagline { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.35; color: var(--label); margin: 0; font-weight: 500; letter-spacing: -0.01em; }
 .project .body { color: var(--label-2); margin: 0 0 20px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
+.tags li { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--separator); color: var(--label-2); }
 .project .links { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .frame {
@@ -238,6 +251,11 @@ a:hover { text-decoration: underline; }
 .frame figcaption { padding: 12px 18px; font-size: 0.8125rem; color: var(--label-2); border-top: 1px solid var(--separator); }
 
 .under { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-top: 20px; }
+.slide-lines { display: grid; }
+/* the old line fades out first, then the new one fades in: never two on top of each other */
+.slide-lines > span { grid-area: 1 / 1; transition: opacity 0.35s ease 0.25s; }
+.slide-lines > .off { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+@media (prefers-reduced-motion: reduce) { .slide-lines > span, .slide-lines > .off { transition: none; } }
 
 /* Segmented control (two equal options) */
 .segmented { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--segment-track); }
@@ -277,13 +295,24 @@ a:hover { text-decoration: underline; }
   background: var(--bg-2); border-radius: var(--radius-lg); padding: 24px; color: var(--label);
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.tile:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-frame); }
+a.tile:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-frame); }
 .tile.wide { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
 .tile .thumb { border-radius: var(--radius-sm); overflow: hidden; background: #000; }
 .tile h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
 .tile p { font-size: 0.9375rem; line-height: 1.45; color: var(--label-2); margin: 0 0 16px; flex: 1; }
 .meta { display: flex; gap: 14px; align-items: center; font-size: 0.8125rem; color: var(--label-2); margin-top: auto; }
 .meta span { display: inline-flex; align-items: center; gap: 6px; }
+.frame[data-autoplay] .stage img { transition-duration: 0.9s; }
+.fade-btn {
+  position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(0, 0, 0, 0.6);
+}
+.fade-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.fade-btn svg { fill: currentColor; }
+.fade-btn .i-play, .fade-btn[aria-pressed="true"] .i-pause { display: none; }
+.fade-btn[aria-pressed="true"] .i-play { display: inline; }
+@media (prefers-reduced-transparency: reduce) { .fade-btn { background: #000; } }
+.beta { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--separator); font-size: 0.875rem; font-weight: 500; color: var(--label); }
 .tile .go { color: var(--accent-text); font-size: 0.9375rem; font-weight: 500; }
 
 /* ---------- Skills ---------- */
@@ -295,6 +324,7 @@ a:hover { text-decoration: underline; }
 /* ---------- About / footer ---------- */
 .about { padding-top: 112px; padding-bottom: 64px; border-top: 1px solid var(--separator); text-align: center; }
 .about p { color: var(--label-2); max-width: 46ch; margin: 0 auto 32px; font-size: 1.1875rem; }
+.about p.about-facts { margin-top: -16px; }
 .about .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .about p.mail-note { font-size: 0.9375rem; margin: 20px auto 0; }
 footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 0.8125rem; color: var(--label-2); border-top: 1px solid var(--separator); }
@@ -403,7 +433,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .boot {
   position: fixed; inset: 0; z-index: 200; background: #000; color: #d8d8d8;
   display: flex; flex-direction: column; justify-content: space-between; padding: max(28px, env(safe-area-inset-top)) 28px 28px;
-  font: 0.9375rem/1.5 var(--font-mono); transition: opacity .45s ease;
+  font: 0.9375rem/1.5 var(--font-mono); transition: opacity .3s ease;
 }
 .boot[hidden] { display: none; }
 .boot.out { opacity: 0; pointer-events: none; }
@@ -428,7 +458,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="toolbar" aria-label="Site">
   <a class="brand" href="#top">Haris Makrylakis</a>
   <nav aria-label="Sections">
-    <a href="#sockettop" class="opt">Projects</a>
+    <a href="#trackr" class="opt">Projects</a>
     <a href="#more" class="opt">More Work</a>
     <a href="#skills" class="opt">Skills</a>
     <a href="#about">About</a>
@@ -439,9 +469,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <main id="main">
   <section class="hero hero--term wrap" id="top">
    <div class="hero-text">
-    <p class="kicker">Haris Makrylakis · Software developer</p>
+    <p class="kicker">Haris Makrylakis · Full-stack &amp; systems developer</p>
     <h1>See what your computer is <span class="quiet">really</span> doing.</h1>
-    <p class="lede">I build the tools for it, from the sockets in your terminal to every device on your network. When I'm not watching packets, I'm sending them.</p>
+    <p class="lede">I build the tools for it, from the sockets in your terminal to every device on your network. I also build full-stack apps, like <a href="#trackr">Trackr</a>, for everything you watch and read.</p>
    </div>
    <div class="hero-term">
     <div class="term" id="term">
@@ -462,7 +492,82 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
    </div>
   </section>
 
-  <section class="scale wrap" aria-label="Three tools, three scales">
+  <section class="project" id="trackr" aria-labelledby="trackr-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow"><span class="path">~/projects/trackr</span>Movies, TV &amp; books · Web, installs on phones</p>
+          <h2 id="trackr-title">Trackr</h2>
+          <p class="tagline">Everything you watch and read, and exactly where you left off.</p>
+          <ul class="tags" aria-label="Technologies"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQLite</li><li>JavaScript</li><li>PWA</li><li>WebAuthn</li><li>xUnit</li><li>Playwright</li><li>Docker</li><li>Cloudflare</li></ul>
+        </div>
+        <div>
+          <p class="body">The fun of Trackr is in the small things. It asks how far you are when you start a show, tells you “about 4h left”, and remembers the page you stopped on. Underneath that sit passkeys, sync, offline support and imports from IMDb, Letterboxd, Trakt and Goodreads, plus a test suite, from the server to the browser, so I can keep changing it without fear.</p>
+          <div class="links">
+            <a class="btn btn--tinted btn--small" data-mail data-mail-subject="Trackr invite">Request an Invite</a>
+            <span class="beta">Invite-only beta · public release on the way</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="frame reveal" style="--ar: 16 / 10; margin: 0;" data-gallery data-autoplay>
+        <div class="stage">
+          <img src="assets/shots/trackr-1.webp" width="1600" height="1000" loading="lazy" data-view="library"
+               alt="Trackr's library on a desktop, a grid of finished movies with their star ratings, and on a phone Up Next and Continue Reading with the episodes and pages left">
+          <img src="assets/shots/trackr-2.webp" width="1600" height="1000" loading="lazy" data-view="episodes" hidden
+               alt="Arcane's episode list on a desktop: season 2 with two episodes ticked, the rest unticked with their summaries hidden, and 11 of 18 episodes watched with about 4 hours 50 minutes left. On a phone, Arcane's page">
+          <img src="assets/shots/trackr-3.webp" width="1600" height="1000" loading="lazy" data-view="details" hidden
+               alt="Spider-Man: Across the Spider-Verse's page on a desktop, rated five stars, and Project Hail Mary's book page on a phone">
+          <button class="fade-btn" type="button" aria-label="Pause slideshow" aria-pressed="false" hidden>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>
+          </button>
+        </div>
+        <figcaption>Screenshots from a demo library, on a desktop and a phone.</figcaption>
+      </figure>
+      <div class="under reveal">
+        <p class="body slide-lines" style="margin:0"><span data-line="library">Your library loads instantly and works offline, then syncs across devices when you're back online.</span><span data-line="episodes" class="off" aria-hidden="true">Episode progress drives everything else: Up Next, time remaining, and alerts for new episodes.</span><span data-line="details" class="off" aria-hidden="true">Movies and shows from TMDB, books from Open Library, unified into one data model and one rating scale.</span></p>
+        <div class="segmented" role="group" aria-label="Screenshot">
+          <button type="button" aria-pressed="true" data-show="library">Library</button>
+          <button type="button" aria-pressed="false" data-show="episodes">Episodes</button>
+          <button type="button" aria-pressed="false" data-show="details">Details</button>
+        </div>
+      </div>
+
+      <div class="details reveal">
+        <div class="card">
+          <h3>Knows where you left off</h3>
+          <p>Episode and page progress, Up Next, Continue Reading, and Upcoming for new episodes and releases.</p>
+        </div>
+        <div class="card">
+          <h3>Ready for real people</h3>
+          <p>Passkey sign-in, rate limiting, error tracking with Sentry, push notifications, and your whole library exportable as JSON.</p>
+        </div>
+        <div class="card">
+          <h3>Stack</h3>
+          <p>ASP.NET Core 10 with SQLite and Entity Framework, titles from TMDB and Open Library.</p>
+          <div class="stack">
+            <div class="bar" aria-hidden="true">
+              <span style="width:44.7%;background:var(--lang-cs)"></span>
+              <span style="width:37.4%;background:var(--lang-js)"></span>
+              <span style="width:10.8%;background:var(--lang-html)"></span>
+              <span style="width:6.9%;background:var(--lang-css)"></span>
+              <span style="width:0.2%;background:var(--lang-other)"></span>
+            </div>
+            <ul>
+              <li><i class="dot" style="background:var(--lang-cs)"></i><b>C#</b> 44.7%</li>
+              <li><i class="dot" style="background:var(--lang-js)"></i><b>JavaScript</b> 37.4%</li>
+              <li><i class="dot" style="background:var(--lang-html)"></i><b>HTML</b> 10.8%</li>
+              <li><i class="dot" style="background:var(--lang-css)"></i><b>CSS</b> 6.9%</li>
+              <li><i class="dot" style="background:var(--lang-other)"></i><b>Other</b> 0.2%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scale wrap" aria-labelledby="scale-title">
+    <h2 class="scale-title" id="scale-title">Three tools to see inside your computer</h2>
     <ol>
       <li><a href="#sockettop">
         <div class="ring" aria-hidden="true"><span></span></div>
@@ -493,12 +598,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p class="eyebrow"><span class="path">~/projects/sockettop</span>One socket · Rust</p>
           <h2 id="sockettop-title">SocketTop</h2>
           <p class="tagline">A network socket monitor that lives in your terminal.</p>
+          <ul class="tags" aria-label="Technologies"><li>Rust</li><li>Linux</li><li>netlink</li><li>TUI</li><li>CLI</li><li>GitHub Actions</li><li>crates.io</li></ul>
         </div>
         <div>
-          <p class="body">SocketTop reads <code>/proc/net</code> and the kernel's socket diagnostics, and matches every TCP, UDP, raw and Unix socket to the program that owns it. Watch live traffic, group by program, search and inspect, or print one snapshot with <code>--once</code> or <code>--json</code>.</p>
+          <p class="body">See which program owns every connection on your machine, live. SocketTop reads every TCP, UDP, raw and Unix socket from <code>/proc/net</code> and the kernel's socket diagnostics. Watch live traffic, group by program, search and inspect, or print one snapshot with <code>--once</code> or <code>--json</code>.</p>
           <div class="links">
             <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/sockettop">View Repository</a>
             <a class="btn btn--tinted btn--small" href="https://github.com/harrisonlake/sockettop/releases/latest">Download v1.0.0</a>
+            <a class="btn btn--tinted btn--small" href="https://crates.io/crates/sockettop">View on crates.io</a>
           </div>
         </div>
       </div>
@@ -546,6 +653,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p class="eyebrow"><span class="path">~/projects/platmon</span>One machine · Linux, macOS, Windows</p>
           <h2 id="platinum-title">Platinum Monitor</h2>
           <p class="tagline">A modern system monitor in a classic Mac OS 9 suit.</p>
+          <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Rust</li><li>Tauri</li><li>Vitest</li><li>Accessibility</li><li>Cross-platform</li><li>GitHub Actions</li></ul>
         </div>
         <div>
           <p class="body">Processor, memory, disks, interfaces and every TCP and UDP socket, drawn with pinstripes, folder tabs and beveled controls. Underneath it is fully modern: keyboard control, screen-reader support, 200% zoom, increased contrast and reduced motion.</p>
@@ -614,6 +722,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p class="eyebrow"><span class="path">~/projects/wirewake</span>The whole network · Linux</p>
           <h2 id="wirewake-title">Wirewake</h2>
           <p class="tagline">A passive, live map of every device on your network.</p>
+          <ul class="tags" aria-label="Technologies"><li>Go</li><li>TypeScript</li><li>Three.js</li><li>Packet capture</li><li>Linux capabilities</li><li>GitHub Actions</li></ul>
         </div>
         <div>
           <p class="body">Wirewake listens and never probes. It reads packets from a live interface, a capture file or a synthetic generator, then shows who is talking to whom: in 3D as an observatory, or flat as a control room. It also alerts you when a new device appears.</p>
@@ -676,7 +785,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="more" id="more" aria-labelledby="more-title">
     <div class="wrap">
       <h2 class="section-title reveal" id="more-title">More work</h2>
-      <p class="section-sub reveal">Desktop themes, embedded hardware, the web, machine learning and the shells I wrote while learning how operating systems work.</p>
+      <p class="section-sub reveal">Desktop themes, embedded hardware, machine learning and the shells I wrote while learning how operating systems work.</p>
       <div class="grid">
         <a class="tile wide reveal" href="https://github.com/harrisonlake/ThinkpadBootScreen">
           <div>
@@ -696,20 +805,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <p>Machine-learning models that predict food delivery times from distance, driver and vehicle.</p>
           <div class="meta"><span><i class="dot" style="background:var(--lang-py)"></i>Python</span><span>ML</span></div>
         </a>
-        <a class="tile reveal" href="https://github.com/harrisonlake/pyshell">
-          <h3>PyShell</h3>
-          <p>A customizable shell with hardware info, file management and user accounts built in.</p>
-          <div class="meta"><span><i class="dot" style="background:var(--lang-py)"></i>Python</span><span>Shell</span></div>
-        </a>
         <a class="tile reveal" href="https://github.com/harrisonlake/promptshell">
           <h3>promptshell</h3>
           <p>A Windows command-line tool with Git and WinGet built in, written in C++ on the Windows APIs.</p>
           <div class="meta"><span><i class="dot" style="background:var(--lang-cpp)"></i>C++</span><span>Shell</span></div>
         </a>
-        <a class="tile reveal" href="https://github.com/harrisonlake/simplelearn">
-          <h3>SimpleLearn</h3>
-          <p>An online learning platform with programming courses in C, C++, Python and Java, built on WordPress.</p>
-          <div class="meta"><span><i class="dot" style="background:var(--lang-other)"></i>WordPress</span><span>Web</span></div>
+        <a class="tile reveal" href="https://github.com/harrisonlake/pyshell">
+          <h3>PyShell</h3>
+          <p>A customizable shell with hardware info, file management and user accounts built in.</p>
+          <div class="meta"><span><i class="dot" style="background:var(--lang-py)"></i>Python</span><span>Shell</span></div>
         </a>
       </div>
     </div>
@@ -721,11 +825,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <p class="section-sub reveal">Beyond the projects above, these are the areas I've built in.</p>
       <div class="grid">
         <div class="card reveal"><h3>Systems &amp; networking</h3><p>Rust, Go, C and C++. Linux internals, packet capture, and parallel code with CUDA, OpenMP and AVX.</p></div>
-        <div class="card reveal"><h3>Web &amp; mobile</h3><p>TypeScript, React, React Native, Three.js and WebSockets. Desktop apps with Tauri and PyQt.</p></div>
+        <div class="card reveal"><h3>Web &amp; mobile</h3><p>TypeScript, React and React Native. C# with ASP.NET Core and Entity Framework Core. Three.js, REST APIs, and desktop apps with Tauri and PyQt. Tested with xUnit, Vitest and Playwright.</p></div>
         <div class="card reveal"><h3>Embedded</h3><p>ESP8266 and NodeMCU, RFID readers, and MQTT over Wi-Fi.</p></div>
         <div class="card reveal"><h3>VR development</h3><p>Unity and Unreal Engine, including VR experiences built for accessibility.</p></div>
         <div class="card reveal"><h3>AI &amp; data</h3><p>Assistants on local language models with Ollama, and machine learning in Python with Pandas and Streamlit.</p></div>
-        <div class="card reveal"><h3>Infrastructure &amp; security</h3><p>Active Directory and Windows Server, Linux, Docker, QEMU and Vagrant for cybersecurity labs.</p></div>
+        <div class="card reveal"><h3>Infrastructure &amp; security</h3><p>Docker, Cloudflare, Linux servers and CI with GitHub Actions. Active Directory, Windows Server, QEMU and Vagrant for cybersecurity labs.</p></div>
       </div>
     </div>
   </section>
@@ -733,6 +837,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="about wrap" id="about" aria-labelledby="about-title">
     <h2 class="section-title reveal" id="about-title">About</h2>
     <p class="reveal">I'm Haris. I like software that's honest about what it does: it shows you what's happening, asks for as little access as it can, and works for everyone, screen readers included. That's what I try to build. I work in English and Greek.</p>
+    <p class="reveal about-facts">BSc from the Department of Informatics, Ionian University (2025), with a thesis on attacking Active Directory. I'm looking for backend, full-stack or systems roles.</p>
     <div class="actions reveal">
       <a class="btn btn--filled" data-mail>Email Me</a>
       <a class="btn btn--tinted" href="https://github.com/harrisonlake">See All Repositories</a>
@@ -756,7 +861,7 @@ console.log('Developers leave notes here. Here is one for you: flag{talk_to_the_
 // Email, assembled here so simple scrapers don't pick it up from the HTML
 var MAIL = ['haris.makrylakis', 'gmail.com'].join('@');
 document.querySelectorAll('[data-mail]').forEach(function (a) {
-  a.href = 'mailto:' + MAIL;
+  a.href = 'mailto:' + MAIL + (a.dataset.mailSubject ? '?subject=' + encodeURIComponent(a.dataset.mailSubject) : '');
   if (a.hasAttribute('data-mail-text')) a.textContent = MAIL;
 });
 
@@ -770,7 +875,14 @@ document.querySelectorAll('.segmented').forEach(function (seg) {
     if (!btn) return;
     seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
     imgs.forEach(function (img) { img.hidden = img.dataset.view !== btn.dataset.show; });
-    cap.textContent = btn.dataset.cap;
+    if (cap && btn.dataset.cap) cap.textContent = btn.dataset.cap;
+    // Galleries with a line per slide (Trackr): every line sits in the same spot, so the tallest
+    // sets the height and nothing below moves; only the matching one shows.
+    seg.closest('.under').querySelectorAll('[data-line]').forEach(function (l) {
+      var on = l.dataset.line === btn.dataset.show;
+      l.classList.toggle('off', !on);
+      if (on) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true');
+    });
   });
 });
 
@@ -795,6 +907,8 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
 
   var R = 'https://github.com/harrisonlake/';
   var projects = [
+    ['trackr', 'C#, ASP.NET Core', 'Trackr: movies, shows and books, tracked in one place.', '#trackr', null,
+      ['Movies and TV from TMDB and books from Open Library, in one list with statuses, ratings, reviews and custom lists.', 'Episode and reading progress, Up Next, Upcoming, Stats and a Year in Review.', 'Imports from IMDb, Letterboxd, Trakt and Goodreads. Accounts with a password or passkey sync across devices.', 'ASP.NET Core with SQLite and Entity Framework, installable on phones as a web app.']],
     ['sockettop', 'Rust', 'SocketTop: a network socket monitor that lives in your terminal.', '#sockettop', 'sockettop',
       ['Reads /proc/net and the kernel\'s socket diagnostics, and matches each socket to the program that owns it.', 'Live traffic per connection, group by program, or print one snapshot with --once or --json.', 'Keys: / search, f and p filter, s sort, P group, i inspect, t traffic, ? help.', 'Built with ratatui and crossterm. v1.0.0 is on the releases page and on crates.io.']],
     ['platmon', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum', 'Platinum-Monitor',
@@ -831,7 +945,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     help: function () {
       return [['whoami', 'who you are here'], ['about', 'who I am'], ['ls projects', 'list what I have built'],
         ['cat <name>', 'details on a project'], ['open <name>', 'jump to a project'], ['git log', 'my latest commits, live from GitHub'],
-        ['skills', 'what I work with'], ['cat thesis', 'my cybersecurity thesis'], ['contact', 'get in touch'], ['neofetch', 'system information'],
+        ['skills', 'what I work with'], ['cat thesis', 'my cybersecurity thesis'], ['hire', 'what I\'m looking for'], ['contact', 'get in touch'], ['linkedin', 'my LinkedIn'], ['neofetch', 'system information'],
         ['flags', 'capture the flag'], ['theme <name>', 'green, amber or default'], ['guestbook', 'read or sign the guestbook'], ['ping <host>', 'say hello'], ['reboot', 'watch it boot again'], ['clear', 'clear the screen']]
         .map(function (r) { return '<div class="row"><span class="g">' + esc(r[0]) + '</span><span class="dim">' + r[1] + '</span></div>'; }).join('') +
         '<div class="dim">Tab completes, ↑ and ↓ recall history. Six flags are hidden around this site.</div>';
@@ -896,9 +1010,9 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
         });
     },
     skills: function () {
-      return [['systems', 'Rust, Go, C, C++, Linux internals, packet capture, CUDA, OpenMP, AVX'], ['web/mobile', 'TypeScript, React, React Native, Three.js, Tauri, PyQt'],
+      return [['systems', 'Rust, Go, C, C++, Linux internals, packet capture, CUDA, OpenMP, AVX'], ['web/mobile', 'C#, ASP.NET Core, EF Core, TypeScript, React, React Native, Three.js, Tauri, PyQt'],
         ['embedded', 'ESP8266, NodeMCU, RFID, MQTT'], ['vr/games', 'Unity, Unreal Engine'], ['ai/data', 'Ollama, Python, Pandas, Streamlit'],
-        ['infra/sec', 'Active Directory, Windows Server, Docker, QEMU, Vagrant']]
+        ['infra/sec', 'Docker, Cloudflare, GitHub Actions, Active Directory, Windows Server, QEMU, Vagrant']]
         .map(function (r) { return '<div class="row"><span class="t">' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
     },
     neofetch: function () {
@@ -913,8 +1027,16 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     github: function () { return 'github.com/harrisonlake → <a href="https://github.com/harrisonlake">open profile</a>'; },
     contact: function () {
       return '<div class="row"><span class="t">email</span><span><a href="mailto:' + MAIL + '">' + MAIL + '</a> <span class="dim">for business inquiries</span></span></div>' +
-        '<div class="row"><span class="t">github</span><span><a href="https://github.com/harrisonlake">github.com/harrisonlake</a></span></div>';
+        '<div class="row"><span class="t">github</span><span><a href="https://github.com/harrisonlake">github.com/harrisonlake</a></span></div>' +
+        '<div class="row"><span class="t">linkedin</span><span><a href="https://www.linkedin.com/in/harismak/">linkedin.com/in/harismak</a></span></div>';
     },
+    linkedin: function () { return 'linkedin.com/in/harismak → <a href="https://www.linkedin.com/in/harismak/">open profile</a>'; },
+    hire: function () {
+      return "I'm looking for <span class=\"b\">backend, full-stack or systems</span> roles. BSc from the Department of Informatics, Ionian University (2025)." +
+        '<div class="row"><span class="t">email</span><span><a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Opportunity') + '">' + MAIL + '</a></span></div>' +
+        '<div class="row"><span class="t">linkedin</span><span><a href="https://www.linkedin.com/in/harismak/">linkedin.com/in/harismak</a></span></div>';
+    },
+    resume: function () { return '<span class="dim">My CV is available on request:</span> <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('CV request') + '">' + MAIL + '</a> <span class="dim">or</span> <a href="https://www.linkedin.com/in/harismak/">LinkedIn</a>.'; },
     git: function (a) {
       if (a[0] === 'log') return gitLog();
       if (a[0] === 'status') return 'On branch main\nnothing to commit, working tree clean';
@@ -955,7 +1077,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
       if (f === '.bash_history') return '<span class="dim">  1  ls -a\n  2  cat .flag\n  3  base64 -d ZmxhZ3tkZWNvZGVfZXZlcnl0aGluZ30=\n  4  history -c</span>';
       var p = findProject(f);
       if (p) return '<span class="y">' + p[0] + '/</span> <span class="dim">' + esc(p[1]) + '</span>\n' + p[5].map(function (l) { return '  ' + esc(l); }).join('\n') +
-        '\n  <a href="' + R + p[4] + '">github.com/harrisonlake/' + p[4] + '</a>';
+        (p[4] ? '\n  <a href="' + R + p[4] + '">github.com/harrisonlake/' + p[4] + '</a>' : '\n  <span class="dim">Invite-only beta for now. A public release is on the way.</span>');
       if (f === 'about.txt') return cmds.about();
       if (f === 'thesis' || f === 'thesis.txt') return cmds.thesis();
       if (f === 'skills.txt') return cmds.skills();
@@ -973,6 +1095,8 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     reboot: function () { setTimeout(function () { boot(true); }, 200); return '<span class="dim">Rebooting…</span>'; }
   };
   cmds.mail = cmds.email = cmds.contact;
+  cmds.cv = cmds.resume;
+  cmds.projects = function () { return cmds.ls(['projects']); };
   cmds.vim = cmds.nano = cmds.emacs = function () { return '<span class="dim">Editors are for people with free time. Try open &lt;name&gt;.</span>'; };
 
   // ---- Flags ----
@@ -1112,6 +1236,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     ['Memory test: ', 140, 'mem'],
     ['', 80],
     ['Detecting drives…', 160],
+    ['  Trackr ............. <span class="ok">OK</span>  <span class="d">C#, ASP.NET Core</span>', 100],
     ['  SocketTop .......... <span class="ok">OK</span>  <span class="d">Rust</span>', 100],
     ['  Platinum Monitor ... <span class="ok">OK</span>  <span class="d">TypeScript, Rust</span>', 100],
     ['  Wirewake ........... <span class="ok">OK</span>  <span class="d">Go, TypeScript</span>', 100],
@@ -1120,7 +1245,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     ['  Rust Go C C++ C# Java Python TypeScript <span class="ok">OK</span>', 140],
     ['Loading modules…', 140],
     ['  systems ...... Linux, CUDA, OpenMP, AVX ....... <span class="ok">OK</span>', 90],
-    ['  web/mobile ... React, React Native, Tauri ..... <span class="ok">OK</span>', 90],
+    ['  web/mobile ... ASP.NET Core, React, Tauri ..... <span class="ok">OK</span>', 90],
     ['  embedded ..... ESP8266, NodeMCU, MQTT ......... <span class="ok">OK</span>', 90],
     ['  security ..... Active Directory, Docker ....... <span class="ok">OK</span>', 90],
     ['', 80],
@@ -1131,7 +1256,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     if (bootEl.hidden) return;
     bootEl.classList.add('out'); document.removeEventListener('keydown', onKey);
     document.getElementById('main').inert = false; document.querySelector('.toolbar').inert = false;
-    setTimeout(function () { bootEl.hidden = true; bootEl.classList.remove('out'); }, 460);
+    setTimeout(function () { bootEl.hidden = true; bootEl.classList.remove('out'); }, 320);
     try { sessionStorage.setItem('hm.booted', '1'); } catch (e) {}
   }
   function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } }
@@ -1143,22 +1268,48 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
     document.addEventListener('keydown', onKey);
     var t = 0;
     lines.forEach(function (l) {
-      t += l[1];
+      t += Math.round(l[1] * 0.45);
       timers.push(setTimeout(function () {
         var div = document.createElement('div'); div.innerHTML = l[0] || '&nbsp;'; log.appendChild(div);
         if (l[2] === 'mem') {
           var kb = 0, step = setInterval(function () {
             kb += 2016 * 64; if (kb >= 2016 * 1024) { kb = 2016 * 1024; clearInterval(step); div.innerHTML = 'Memory test: ' + kb + 'K <span class="ok">OK</span>'; return; }
             div.textContent = 'Memory test: ' + kb + 'K';
-          }, 22);
+          }, 12);
           timers.push(step);
         }
       }, t));
     });
-    timers.push(setTimeout(finish, t + 700));
+    timers.push(setTimeout(finish, t + 350));
   }
   document.getElementById('boot-skip').addEventListener('click', finish);
   boot(false);
+})();
+
+/* Trackr gallery: steps through the segmented control on its own. Pausable; a chosen screen pauses it;
+   still under reduced motion; only runs while on screen and the tab is visible. */
+(function () {
+  var fig = document.querySelector('[data-autoplay]');
+  if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var seg = fig.nextElementSibling.querySelector('.segmented'), btns = seg.querySelectorAll('button');
+  var pause = fig.querySelector('.fade-btn'), timer = null, paused = false, hover = false, seen = false;
+  pause.hidden = false;
+  function step() {
+    var i = [].findIndex.call(btns, function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    btns[(i + 1) % btns.length].click();
+  }
+  function setPaused(p) { paused = p; pause.setAttribute('aria-pressed', String(p)); sync(); }
+  function sync() {
+    var run = seen && !paused && !hover && !document.hidden;
+    if (run && !timer) timer = setInterval(step, 4500);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  }
+  pause.addEventListener('click', function () { setPaused(!paused); });
+  seg.addEventListener('click', function (e) { if (e.isTrusted) setPaused(true); });
+  fig.addEventListener('mouseenter', function () { hover = true; sync(); });
+  fig.addEventListener('mouseleave', function () { hover = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(fig);
 })();
 </script>
 </body>
