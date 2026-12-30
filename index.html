@@ -512,12 +512,26 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
       <figure class="frame reveal" style="--ar: 16 / 10; margin: 0;" data-gallery data-autoplay>
         <div class="stage">
-          <img src="assets/shots/trackr-1.webp" width="1600" height="1000" loading="lazy" data-view="library"
-               alt="Trackr's library on a desktop, a grid of finished movies with their star ratings, and on a phone Up Next and Continue Reading with the episodes and pages left">
-          <img src="assets/shots/trackr-2.webp" width="1600" height="1000" loading="lazy" data-view="episodes" hidden
-               alt="Arcane's episode list on a desktop: season 2 with two episodes ticked, the rest unticked with their summaries hidden, and 11 of 18 episodes watched with about 4 hours 50 minutes left. On a phone, Arcane's page">
-          <img src="assets/shots/trackr-3.webp" width="1600" height="1000" loading="lazy" data-view="details" hidden
-               alt="Spider-Man: Across the Spider-Verse's page on a desktop, rated five stars, and Project Hail Mary's book page on a phone">
+          <picture>
+            <source srcset="assets/shots/trackr-1-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/shots/trackr-1-light.webp" width="1600" height="1000" loading="lazy" data-view="home"
+                 alt="Trackr's Home on a desktop, with Dune: Part Three in the trending banner above Up Next, where Arcane, The Bear and Severance show the next episode and the time left. On a phone, Up Next and Continue Reading with the pages read">
+          </picture>
+          <picture>
+            <source srcset="assets/shots/trackr-2-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/shots/trackr-2-light.webp" width="1600" height="1000" loading="lazy" data-view="episodes" hidden
+                 alt="Arcane's episode list on a desktop: season 2 with two episodes ticked, the rest unticked with their summaries hidden, and 11 of 18 episodes watched with about 4 hours 50 minutes left. On a phone, Arcane's page">
+          </picture>
+          <picture>
+            <source srcset="assets/shots/trackr-3-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/shots/trackr-3-light.webp" width="1600" height="1000" loading="lazy" data-view="details" hidden
+                 alt="Spider-Man: Across the Spider-Verse's page on a desktop, rated five stars, and Project Hail Mary's book page on a phone">
+          </picture>
+          <picture>
+            <source srcset="assets/shots/trackr-4-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/shots/trackr-4-light.webp" width="1600" height="1000" loading="lazy" data-view="stats" hidden
+                 alt="Stats on a desktop: movies, episodes and books this year, time watched, pages read and a chart by month. On a phone, the 2026 in Review card ready to save">
+          </picture>
           <button class="fade-btn" type="button" aria-label="Pause slideshow" aria-pressed="false" hidden>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>
           </button>
@@ -525,11 +539,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <figcaption>Screenshots from a demo library, on a desktop and a phone.</figcaption>
       </figure>
       <div class="under reveal">
-        <p class="body slide-lines" style="margin:0"><span data-line="library">Your library loads instantly and works offline, then syncs across devices when you're back online.</span><span data-line="episodes" class="off" aria-hidden="true">Episode progress drives everything else: Up Next, time remaining, and alerts for new episodes.</span><span data-line="details" class="off" aria-hidden="true">Movies and shows from TMDB, books from Open Library, unified into one data model and one rating scale.</span></p>
+        <p class="body slide-lines" style="margin:0"><span data-line="home">Your library loads instantly and works offline, then syncs across devices when you're back online.</span><span data-line="episodes" class="off" aria-hidden="true">Episode progress drives everything else: Up Next, time remaining, and alerts for new episodes.</span><span data-line="details" class="off" aria-hidden="true">Movies and shows from TMDB, books from Open Library, unified into one data model and one rating scale.</span><span data-line="stats" class="off" aria-hidden="true">Stats and a Year in Review card are worked out on the device, from your own library, and nothing leaves it unless you share it.</span></p>
         <div class="segmented" role="group" aria-label="Screenshot">
-          <button type="button" aria-pressed="true" data-show="library">Library</button>
+          <button type="button" aria-pressed="true" data-show="home">Home</button>
           <button type="button" aria-pressed="false" data-show="episodes">Episodes</button>
           <button type="button" aria-pressed="false" data-show="details">Details</button>
+          <button type="button" aria-pressed="false" data-show="stats">Stats</button>
         </div>
       </div>
 
