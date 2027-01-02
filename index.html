@@ -150,7 +150,8 @@ a:hover { text-decoration: underline; }
   border: 0.5px solid var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 20px rgba(0,0,0,.08);
 }
-.toolbar .brand { font-weight: 600; color: var(--label); letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
+.toolbar .brand { font-weight: 600; color: var(--label); letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.toolbar > .btn { flex: none; }
 .toolbar nav { display: flex; gap: 2px; }
 .toolbar nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -159,6 +160,10 @@ a:hover { text-decoration: underline; }
 .toolbar nav a:hover { background: var(--fill-2); text-decoration: none; }
 @media (max-width: 640px) {
   .toolbar nav a.opt { display: none; }
+}
+@media (max-width: 380px) {
+  .toolbar .brand-last { display: none; }
+  .toolbar nav a { padding: 0 10px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .toolbar { background: var(--bg-cell); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -226,6 +231,9 @@ a:hover { text-decoration: underline; }
 .project { padding: 112px 0; border-top: 1px solid var(--separator); }
 .project:nth-of-type(even) { background: var(--bg-2); }
 .project .head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+.project .head > * { min-width: 0; }
+.eyebrow, .tagline { overflow-wrap: break-word; }
+[data-mail-text] { overflow-wrap: anywhere; }
 .eyebrow { font-size: 0.9375rem; font-weight: 600; color: var(--accent-text); margin: 0 0 8px; }
 .project h2 {
   font-family: var(--font-display);
@@ -257,8 +265,18 @@ a:hover { text-decoration: underline; }
 .slide-lines > .off { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
 @media (prefers-reduced-motion: reduce) { .slide-lines > span, .slide-lines > .off { transition: none; } }
 
-/* Segmented control (two equal options) */
-.segmented { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--segment-track); }
+/* Segmented control */
+.segmented { display: inline-flex; max-width: 100%; padding: 2px; border-radius: 9px; background: var(--segment-track); }
+/* One row that never outgrows its column. When the labels can't fit (a very narrow screen or large
+   text), the segments become an even 3 + 2 grid instead of wrapping one onto a lonely second row. */
+.segmented button { flex: 1 1 auto; min-width: 0; }
+.under { container-type: inline-size; }
+.under > * { min-width: 0; }
+@container (max-width: 18em) {
+  .segmented { flex-wrap: wrap; row-gap: 2px; }
+  .segmented button { flex: 1 1 30%; }
+}
+@container (max-width: 12em) { .segmented button { flex-basis: 45%; } }
 .segmented button {
   min-height: 32px; padding: 0 16px; border: 0; border-radius: 7px; background: transparent;
   font: 500 0.875rem/1 var(--font); color: var(--label); cursor: pointer;
@@ -312,7 +330,6 @@ a.tile:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .fade-btn .i-play, .fade-btn[aria-pressed="true"] .i-pause { display: none; }
 .fade-btn[aria-pressed="true"] .i-play { display: inline; }
 @media (prefers-reduced-transparency: reduce) { .fade-btn { background: #000; } }
-.beta { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--separator); font-size: 0.875rem; font-weight: 500; color: var(--label); }
 .tile .go { color: var(--accent-text); font-size: 0.9375rem; font-weight: 500; }
 
 /* ---------- Skills ---------- */
@@ -347,7 +364,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .grid { grid-template-columns: 1fr 1fr; }
   .tile.wide { grid-column: span 2; grid-template-columns: 1fr; }
   .under { grid-template-columns: 1fr; }
+  .under .segmented { display: flex; }
 }
+@media (max-width: 480px) { .segmented button { padding: 0 6px; } }
 @media (max-width: 560px) {
   .hero { padding-top: 132px; }
   .scale ol { grid-template-columns: 1fr; gap: 28px; }
@@ -456,7 +475,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <a class="skip" href="#main">Skip to Content</a>
 
 <header class="toolbar" aria-label="Site">
-  <a class="brand" href="#top">Haris Makrylakis</a>
+  <a class="brand" href="#top">Haris<span class="brand-last"> Makrylakis</span></a>
   <nav aria-label="Sections">
     <a href="#trackr" class="opt">Projects</a>
     <a href="#more" class="opt">More Work</a>
@@ -504,8 +523,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div>
           <p class="body">The fun of Trackr is in the small things. It asks how far you are when you start a show, tells you “about 4h left”, and remembers the page you stopped on. Underneath that sit passkeys, sync, offline support and imports from IMDb, Letterboxd, Trakt and Goodreads, plus a test suite, from the server to the browser, so I can keep changing it without fear.</p>
           <div class="links">
-            <a class="btn btn--tinted btn--small" data-mail data-mail-subject="Trackr invite">Request an Invite</a>
-            <span class="beta">Invite-only beta · public release on the way</span>
+            <a class="btn btn--tinted btn--small" href="https://trackrtime.com">Open Trackr</a>
           </div>
         </div>
       </div>
@@ -515,22 +533,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <picture>
             <source srcset="assets/shots/trackr-1-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="assets/shots/trackr-1-light.webp" width="1600" height="1000" loading="lazy" data-view="home"
-                 alt="Trackr's Home on a desktop, with Dune: Part Three in the trending banner above Up Next, where Arcane, The Bear and Severance show the next episode and the time left. On a phone, Up Next and Continue Reading with the pages read">
+                 alt="Trackr's Home on a desktop: On This Day above Up Next, where The Sopranos, Seinfeld, Avatar: The Last Airbender and Mad Men show the next episode and the time left, and Continue Reading with Dune and The Hitchhiker's Guide to the Galaxy. The same on a phone">
           </picture>
           <picture>
             <source srcset="assets/shots/trackr-2-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/shots/trackr-2-light.webp" width="1600" height="1000" loading="lazy" data-view="episodes" hidden
-                 alt="Arcane's episode list on a desktop: season 2 with two episodes ticked, the rest unticked with their summaries hidden, and 11 of 18 episodes watched with about 4 hours 50 minutes left. On a phone, Arcane's page">
+            <img src="assets/shots/trackr-2-light.webp" width="1600" height="1000" loading="lazy" data-view="library" hidden
+                 alt="The Library on a desktop: three custom lists above a wall of watched movies, from The Godfather and Back to the Future to Jurassic Park and Pulp Fiction, each with its rating. The same grid on a phone">
           </picture>
           <picture>
             <source srcset="assets/shots/trackr-3-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/shots/trackr-3-light.webp" width="1600" height="1000" loading="lazy" data-view="details" hidden
-                 alt="Spider-Man: Across the Spider-Verse's page on a desktop, rated five stars, and Project Hail Mary's book page on a phone">
+            <img src="assets/shots/trackr-3-light.webp" width="1600" height="1000" loading="lazy" data-view="episodes" hidden
+                 alt="The Sopranos' episode list on a desktop: season 3 with 7 of 13 episodes watched, each ticked, and 33 of 86 episodes watched with about 50 hours left. On a phone, the show's page">
           </picture>
           <picture>
             <source srcset="assets/shots/trackr-4-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/shots/trackr-4-light.webp" width="1600" height="1000" loading="lazy" data-view="stats" hidden
-                 alt="Stats on a desktop: movies, episodes and books this year, time watched, pages read and a chart by month. On a phone, the 2026 in Review card ready to save">
+            <img src="assets/shots/trackr-4-light.webp" width="1600" height="1000" loading="lazy" data-view="details" hidden
+                 alt="The Godfather's page on a desktop, marked watched and rated five stars, and Dune's book page on a phone, marked Reading">
+          </picture>
+          <picture>
+            <source srcset="assets/shots/trackr-5-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/shots/trackr-5-light.webp" width="1600" height="1000" loading="lazy" data-view="stats" hidden
+                 alt="Stats on a desktop: 50 movies, 892 episodes, 10 books and 871 hours watched, a chart by year, top genres and ratings. The same totals on a phone">
           </picture>
           <button class="fade-btn" type="button" aria-label="Pause slideshow" aria-pressed="false" hidden>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>
@@ -539,9 +562,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <figcaption>Screenshots from a demo library, on a desktop and a phone.</figcaption>
       </figure>
       <div class="under reveal">
-        <p class="body slide-lines" style="margin:0"><span data-line="home">Your library loads instantly and works offline, then syncs across devices when you're back online.</span><span data-line="episodes" class="off" aria-hidden="true">Episode progress drives everything else: Up Next, time remaining, and alerts for new episodes.</span><span data-line="details" class="off" aria-hidden="true">Movies and shows from TMDB, books from Open Library, unified into one data model and one rating scale.</span><span data-line="stats" class="off" aria-hidden="true">Stats and a Year in Review card are worked out on the device, from your own library, and nothing leaves it unless you share it.</span></p>
+        <p class="body slide-lines" style="margin:0"><span data-line="home">Your library loads instantly and works offline, then syncs across devices when you're back online.</span><span data-line="library" class="off" aria-hidden="true">Lists, filters and a poster wall of everything you've finished, with imports from IMDb, Letterboxd, Trakt and Goodreads.</span><span data-line="episodes" class="off" aria-hidden="true">Episode progress drives everything else: Up Next, time remaining, and alerts for new episodes.</span><span data-line="details" class="off" aria-hidden="true">Movies and shows from TMDB, books from Open Library, unified into one data model and one rating scale.</span><span data-line="stats" class="off" aria-hidden="true">Stats, the Diary and On This Day are worked out on the device, from your own library, and nothing leaves it unless you share it.</span></p>
         <div class="segmented" role="group" aria-label="Screenshot">
           <button type="button" aria-pressed="true" data-show="home">Home</button>
+          <button type="button" aria-pressed="false" data-show="library">Library</button>
           <button type="button" aria-pressed="false" data-show="episodes">Episodes</button>
           <button type="button" aria-pressed="false" data-show="details">Details</button>
           <button type="button" aria-pressed="false" data-show="stats">Stats</button>
@@ -551,28 +575,28 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="details reveal">
         <div class="card">
           <h3>Knows where you left off</h3>
-          <p>Episode and page progress, Up Next, Continue Reading, and Upcoming for new episodes and releases.</p>
+          <p>Episode and page progress, Up Next, Continue Reading, a Diary with On This Day, and Upcoming for new episodes and releases.</p>
         </div>
         <div class="card">
           <h3>Ready for real people</h3>
-          <p>Passkey sign-in, rate limiting, error tracking with Sentry, push notifications, and your whole library exportable as JSON.</p>
+          <p>Passkey sign-in, friends, reviews and shared lists, push notifications, error tracking with Sentry, and your whole library exportable as JSON.</p>
         </div>
         <div class="card">
           <h3>Stack</h3>
           <p>ASP.NET Core 10 with SQLite and Entity Framework, titles from TMDB and Open Library.</p>
           <div class="stack">
             <div class="bar" aria-hidden="true">
-              <span style="width:44.7%;background:var(--lang-cs)"></span>
-              <span style="width:37.4%;background:var(--lang-js)"></span>
-              <span style="width:10.8%;background:var(--lang-html)"></span>
-              <span style="width:6.9%;background:var(--lang-css)"></span>
+              <span style="width:45.3%;background:var(--lang-cs)"></span>
+              <span style="width:37.2%;background:var(--lang-js)"></span>
+              <span style="width:10.0%;background:var(--lang-html)"></span>
+              <span style="width:7.3%;background:var(--lang-css)"></span>
               <span style="width:0.2%;background:var(--lang-other)"></span>
             </div>
             <ul>
-              <li><i class="dot" style="background:var(--lang-cs)"></i><b>C#</b> 44.7%</li>
-              <li><i class="dot" style="background:var(--lang-js)"></i><b>JavaScript</b> 37.4%</li>
-              <li><i class="dot" style="background:var(--lang-html)"></i><b>HTML</b> 10.8%</li>
-              <li><i class="dot" style="background:var(--lang-css)"></i><b>CSS</b> 6.9%</li>
+              <li><i class="dot" style="background:var(--lang-cs)"></i><b>C#</b> 45.3%</li>
+              <li><i class="dot" style="background:var(--lang-js)"></i><b>JavaScript</b> 37.2%</li>
+              <li><i class="dot" style="background:var(--lang-html)"></i><b>HTML</b> 10.0%</li>
+              <li><i class="dot" style="background:var(--lang-css)"></i><b>CSS</b> 7.3%</li>
               <li><i class="dot" style="background:var(--lang-other)"></i><b>Other</b> 0.2%</li>
             </ul>
           </div>
@@ -923,7 +947,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
   var R = 'https://github.com/harrisonlake/';
   var projects = [
     ['trackr', 'C#, ASP.NET Core', 'Trackr: movies, shows and books, tracked in one place.', '#trackr', null,
-      ['Movies and TV from TMDB and books from Open Library, in one list with statuses, ratings, reviews and custom lists.', 'Episode and reading progress, Up Next, Upcoming, Stats and a Year in Review.', 'Imports from IMDb, Letterboxd, Trakt and Goodreads. Accounts with a password or passkey sync across devices.', 'ASP.NET Core with SQLite and Entity Framework, installable on phones as a web app.']],
+      ['Movies and TV from TMDB and books from Open Library, in one list with statuses, ratings, reviews and custom lists.', 'Episode and reading progress, Up Next, Upcoming, a Diary, Stats and a Year in Review.', 'Imports from IMDb, Letterboxd, Trakt and Goodreads. Accounts with a password or passkey sync across devices.', 'ASP.NET Core with SQLite and Entity Framework, installable on phones as a web app.']],
     ['sockettop', 'Rust', 'SocketTop: a network socket monitor that lives in your terminal.', '#sockettop', 'sockettop',
       ['Reads /proc/net and the kernel\'s socket diagnostics, and matches each socket to the program that owns it.', 'Live traffic per connection, group by program, or print one snapshot with --once or --json.', 'Keys: / search, f and p filter, s sort, P group, i inspect, t traffic, ? help.', 'Built with ratatui and crossterm. v1.0.0 is on the releases page and on crates.io.']],
     ['platmon', 'TypeScript, Rust', 'Platinum Monitor: a system monitor in a classic Mac OS 9 suit.', '#platinum', 'Platinum-Monitor',
@@ -1092,7 +1116,7 @@ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: 
       if (f === '.bash_history') return '<span class="dim">  1  ls -a\n  2  cat .flag\n  3  base64 -d ZmxhZ3tkZWNvZGVfZXZlcnl0aGluZ30=\n  4  history -c</span>';
       var p = findProject(f);
       if (p) return '<span class="y">' + p[0] + '/</span> <span class="dim">' + esc(p[1]) + '</span>\n' + p[5].map(function (l) { return '  ' + esc(l); }).join('\n') +
-        (p[4] ? '\n  <a href="' + R + p[4] + '">github.com/harrisonlake/' + p[4] + '</a>' : '\n  <span class="dim">Invite-only beta for now. A public release is on the way.</span>');
+        (p[4] ? '\n  <a href="' + R + p[4] + '">github.com/harrisonlake/' + p[4] + '</a>' : '\n  <a href="https://trackrtime.com">trackrtime.com</a>');
       if (f === 'about.txt') return cmds.about();
       if (f === 'thesis' || f === 'thesis.txt') return cmds.thesis();
       if (f === 'skills.txt') return cmds.skills();
